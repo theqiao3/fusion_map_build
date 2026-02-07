@@ -1,0 +1,15 @@
+{
+  "known_overlap_cells": 90189,
+  "confusion": {
+    "tp": 2820,
+    "tn": 86256,
+    "fp": 908,
+    "fn": 205
+  },
+  "precision": 0.7564377682403434,
+  "recall": 0.9322314049586777,
+  "f1": 0.8351843625055532,
+  "iou_occ": 0.7170099160945843,
+  "unknown_rate_base": 0.13118044152526911,
+  "unknown_rate_other_aligned": 0.10652109200203574
+}

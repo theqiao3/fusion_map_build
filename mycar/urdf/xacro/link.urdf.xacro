@@ -1,0 +1,16 @@
+<!-- 组合小车底盘与摄像头与雷达 -->
+<robot name="my_car_all" xmlns:xacro="http://wiki.ros.org/xacro">
+    <xacro:include filename="head.urdf.xacro" />
+    <xacro:include filename="car2.urdf.xacro" />
+    <xacro:include filename="camera.urdf.xacro" />
+    <xacro:include filename="laser.urdf.xacro" />
+    <xacro:include filename="imu.urdf.xacro" />
+
+    <xacro:include filename="gazebo/move.urdf.xacro" />
+    <xacro:include filename="gazebo/laser1.urdf.xacro" />
+    <xacro:include filename="gazebo/my_imu.urdf.xacro" />
+
+    <!-- <xacro:include filename="gazebo/camera1.urdf.xacro" /> -->
+    <xacro:include filename="gazebo/kinect.urdf.xacro" />
+
+</robot>

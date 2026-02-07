@@ -1,0 +1,9 @@
+    <launch>
+        <param name="use_sim_time" value="true"/>
+        <!-- <node name="v_could_handle_node" pkg="2dpcl" type="example" output="screen" /> -->
+        <node name="v_could_tiqu_node" pkg="2dpcl" type="bianyuan" output="screen" />
+        <node name="v_could_handle_node" pkg="2dpcl" type="BYchuli" output="screen" />
+        <node name="v_j_pointpub_node" pkg="2dpcl" type="fusion" output="screen" />
+         <node name="map_build_node" pkg="2dpcl" type="map_build" output="screen" />
+
+    </launch>

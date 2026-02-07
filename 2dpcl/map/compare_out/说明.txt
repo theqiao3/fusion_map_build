@@ -1,0 +1,74 @@
+输入处理（如何把 PGM → 类别）
+读取 PGM（脚本里做了上下翻转以对齐 ROS 原点约定）。
+灰度 → 概率 p：
+若 negate==0：p = (255 - pixel) / 255
+若 negate==1：p = pixel / 255
+根据 YAML 中阈值分类为三类：
+free：p <= free_thresh → label 0
+occupied：p >= occupied_thresh → label 1
+unknown：otherwise → label -1
+（因此分类受灰度、negate 与两个阈值影响）
+
+对齐（resample）
+将“other map”按世界坐标（origin, resolution, yaw）重采样到基准 map 的栅格上，取最近邻（四舍五入）。
+在重采样后得到 other_aligned 类别数组；再只在双方都“已知”的栅格上比较。
+指标计算方法与公式 🔢
+known_overlap_cells
+= 总的“双方都已知（非 unknown）”的栅格数量。
+在你的结果：90189 表示用于比较的格子数 = TP + TN + FP + FN。
+
+混淆矩阵（由已知区域的类别比较得到）
+
+TP = base occupied && other occupied
+TN = base free && other free
+FP = base free && other occupied
+FN = base occupied && other free
+Precision（精度） = TP / (TP + FP)
+
+Recall（召回） = TP / (TP + FN)
+
+F1 = 2 * Precision * Recall / (Precision + Recall)
+
+IoU（仅针对占据/墙体） = TP / (TP + FP + FN)
+（也常写为 |Occ_base ∩ Occ_other| / |Occ_base ∪ Occ_other|）
+
+unknown_rate_base = (# base unknown cells) / (total base cells)
+unknown_rate_other_aligned = (# other unknown cells after alignment) / (total base cells)
+
+你的具体数值解读（带数值） 🔍
+known_overlap_cells = 90189
+→ 有 90,189 个栅格在两图中都为“已知”并被用于比较。
+
+混淆矩阵：
+
+TP = 2820
+TN = 86256
+FP = 908
+FN = 205
+验算：2820 + 86256 + 908 + 205 = 90189（与 known_overlap_cells 一致）。
+Precision = 0.7564
+→ fusion_map 标记为“占据”(occupied) 的格子中约 75.6% 与基准一致；约 24.4% 是“误检”（fusion 标占据但基准是 free）。
+
+Recall = 0.9322
+→ 基准为“占据”的格子中约 93.2% 被 fusion_map 检出（漏检较少）。
+
+F1 = 0.8352
+→ Precision/Recall 的调和平均，代表综合表现。
+
+IoU_occ = 0.7170
+→ 基准墙体与 fusion 墙体重叠程度约 71.7%。IoU 对墙体厚度/偏移更敏感。
+
+unknown_rate_base = 0.13118 (≈13.1%)
+→ 基准地图中约 13.1% 的格子是 unknown（未观测或不确定）。
+
+unknown_rate_other_aligned = 0.10652 (≈10.65%)
+→ fusion_map 对齐到基准网格后，有 ≈10.65% 的格子为 unknown
+
+含义总结：
+
+fusion_map 相对于基准更“激进”（识别到的占据格子更多：TP+FP = 3728，而基准占据为 TP+FN = 3025），这会提升 Recall 但拉低 Precision。
+漏检很少（FN=205），但误检有一定数量（FP=908），可能由噪声、融合点云中动态物体、或对齐/分辨率差异引起。
+
+
+
+
