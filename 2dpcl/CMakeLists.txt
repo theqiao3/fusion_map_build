@@ -169,16 +169,8 @@ add_definitions(${EIGEN_DEFINITIONS})
 
 #add_executable(example src/pcl_test.cpp)
 add_executable(fusion src/fusion.cpp)
-#add_executable(ceshi src/ceshi.cpp)
-add_executable(cunchu src/cunchu.cpp)
 add_executable(bianyuan src/bianyuan.cpp)
 add_executable(BYchuli src/BYchuli.cpp)
-#add_executable(orbtiqu src/orbtiqu.cpp)
-add_executable(dbow3xl src/dbow3xl.cpp)
-add_executable(bihuan src/bihuan.cpp)
-add_executable(bihuan_bc src/bihuan_bc.cpp)
-add_executable(VIzq src/VIzq.cpp)
-add_executable(nodeid src/nodeid.cpp)
 add_executable(map_build src/map_build.cpp)
 add_executable(map_build2 src/map_build2.cpp)
 ## Rename C++ executable without prefix
@@ -203,15 +195,6 @@ target_link_libraries(fusion
   ${catkin_LIBRARIES}
   ${PCL_LIBRARIES}
 )
-# target_link_libraries(ceshi
-#   ${catkin_LIBRARIES}
-#   ${PCL_LIBRARIES}
-# )
-target_link_libraries(cunchu
-  ${catkin_LIBRARIES}
-  ${PCL_LIBRARIES}
-  ${DBoW3_LIBS}
-)
 target_link_libraries(bianyuan
   ${catkin_LIBRARIES}
   ${PCL_LIBRARIES}
@@ -220,34 +203,6 @@ target_link_libraries(BYchuli
   ${catkin_LIBRARIES}
   ${PCL_LIBRARIES}
 )
-# target_link_libraries(orbtiqu
-#   ${catkin_LIBRARIES}
-#   ${PCL_LIBRARIES}
-# )
-target_link_libraries(dbow3xl
-  ${catkin_LIBRARIES}
-  ${PCL_LIBRARIES}
-  ${DBoW3_LIBS}
-)
-target_link_libraries(bihuan
-  ${catkin_LIBRARIES}
-  ${PCL_LIBRARIES}
-  ${DBoW3_LIBS}
-)
-target_link_libraries(bihuan_bc
-  ${catkin_LIBRARIES}
-  ${PCL_LIBRARIES}
-  ${DBoW3_LIBS}
-)
-target_link_libraries(nodeid
-  ${catkin_LIBRARIES}
-  ${PCL_LIBRARIES}
-  ${DBoW3_LIBS}
-)
-target_link_libraries(VIzq
-  ${catkin_LIBRARIES} rt
-)
-
 target_link_libraries(map_build
   ${catkin_LIBRARIES}
   ${PCL_LIBRARIES}
